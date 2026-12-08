@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f9fc">
+<meta name="description" content="Scan paper documents with your phone camera or upload photos. Combine pages into a clean PDF for free. Files stay on your device.">
+<title>Document Scanner — Scan to PDF Free | TinySize</title>
+<link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="../style.css">
+<link rel="canonical" href="https://tinysize.portalsaldopositivo.workers.dev/document-scanner/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="TinySize"><meta property="og:title" content="Document Scanner — Scan to PDF Free | TinySize"><meta property="og:description" content="Scan documents with your phone camera or upload photos and combine pages into a PDF."><meta property="og:url" content="https://tinysize.portalsaldopositivo.workers.dev/document-scanner/"><meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"TinySize Document Scanner","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","description":"Free browser-based document scanner that turns camera captures or photos into a PDF.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>
+.scan-wrap{max-width:900px;margin:0 auto;padding:0 18px 55px}.scan-intro{text-align:center;padding:36px 10px 25px}.scan-intro small{font-size:.72rem;letter-spacing:.14em;font-weight:800;color:#64748b}.scan-intro h1{font-size:clamp(2rem,5vw,3rem);margin:10px 0}.scan-intro h1 em{font-style:normal;color:#16856b}.scan-intro p{max-width:650px;margin:auto;color:#64748b;line-height:1.65}.scan-card{background:#fff;border:1px solid #e4eaf0;border-radius:18px;padding:clamp(16px,3vw,26px);box-shadow:0 8px 28px #14213b08}.scan-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.scan-action{display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;border:1px solid #dbe5e9;border-radius:12px;background:#f8fbfa;color:#17352e;font-weight:750;cursor:pointer;padding:12px;text-align:center}.scan-action.primary{background:#16856b;color:#fff;border-color:#16856b}.scan-action input{display:none}.scan-camera{display:none;margin:12px 0;border-radius:14px;overflow:hidden;background:#111}.scan-camera.active{display:block}.scan-camera video{display:block;width:100%;max-height:440px;object-fit:contain}.scan-camera-controls{display:flex;justify-content:center;gap:10px;padding:12px;background:#172033}.scan-camera-controls button{border:0;border-radius:10px;padding:11px 18px;font-weight:700}.scan-settings{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.scan-settings label{display:grid;gap:7px;color:#475569;font-size:.88rem;font-weight:700}.scan-settings select,.scan-settings input{width:100%;min-height:44px;padding:10px;border:1px solid #dbe3e8;border-radius:10px;background:#fff;color:#172033}.scan-pages-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:24px 0 12px}.scan-pages-head h2{font-size:1.1rem;margin:0}.scan-count{font-size:.8rem;color:#64748b}.scan-pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.scan-page{border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;background:#f8fafc;min-width:0}.scan-page img{display:block;width:100%;height:190px;object-fit:contain;background:#e9eef1}.scan-page-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:9px}.scan-page-foot strong{font-size:.82rem}.scan-page-tools{display:flex;gap:5px}.scan-page-tools button{border:1px solid #dbe3e8;background:#fff;border-radius:7px;padding:6px 8px;color:#334155}.scan-page-tools button:disabled{opacity:.35}.scan-empty{border:1px dashed #cbd5e1;border-radius:12px;padding:28px 14px;text-align:center;color:#64748b;font-size:.9rem}.scan-create{width:100%;margin-top:20px;min-height:52px;font-size:1rem}.scan-status{min-height:25px;margin:12px 0 0;text-align:center;color:#16856b;font-size:.9rem}.scan-status.error{color:#b42318}.scan-privacy{margin-top:16px;padding:13px;border-radius:10px;background:#f5f8f7;color:#64748b;font-size:.8rem;line-height:1.55}.scan-guide{margin:28px 0 0;color:#526174;line-height:1.65}.scan-guide h2{color:#172033}.scan-guide h3{color:#172033;font-size:1rem;margin-bottom:6px}
+@media(max-width:560px){.scan-actions,.scan-settings{grid-template-columns:1fr}.scan-pages{grid-template-columns:1fr 1fr}.scan-page img{height:145px}.scan-page-tools button{padding:6px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="../"><b>t</b>Tiny<span>Size</span></a><nav><a href="../#tools">All tools</a><a href="../about.html">About</a></nav></header>
+<main class="scan-wrap">
+<section class="scan-intro"><small>✦ FREE DOCUMENT SCANNER</small><h1>Scan documents.<br><em>Save as PDF.</em></h1><p>Use your phone camera or upload document photos. Arrange your pages and create one PDF, ready to share or print.</p><a class="tool-nav" href="../">← Back to all TinySize tools</a></section>
+<section class="scan-card">
+<div><small class="rb-kicker">ADD YOUR DOCUMENT PAGES</small><h2 style="margin:7px 0">Start scanning</h2><p style="color:#64748b;margin:0">Capture one page at a time or select photos already on your device. Up to 15 pages per PDF.</p></div>
+<div class="scan-actions">
+<button class="scan-action primary" type="button" id="open-camera">◎ Open camera</button>
+<label class="scan-action" for="photo-files">＋ Upload photos<input id="photo-files" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
+</div>
+<div class="scan-camera" id="camera-panel"><video id="camera-video" autoplay playsinline muted></video><div class="scan-camera-controls"><button type="button" id="take-photo">Capture page</button><button type="button" id="close-camera">Close camera</button></div></div>
+<div class="scan-settings">
+<label>PDF appearance<select id="scan-filter"><option value="color">Color</option><option value="gray">Grayscale document</option></select></label>
+<label>PDF quality<select id="scan-quality"><option value="balanced">Balanced (recommended)</option><option value="high">High quality</option><option value="small">Smaller file</option></select></label>
+</div>
+<div class="scan-pages-head"><h2>Your pages</h2><span class="scan-count" id="page-count">0 / 15 pages</span></div>
+<div class="scan-empty" id="empty-state">No pages yet. Open the camera or upload document photos to begin.</div>
+<div class="scan-pages" id="page-list"></div>
+<button class="primary scan-create" id="create-pdf" disabled>Create PDF →</button>
+<p class="scan-status" id="scan-status" role="status" aria-live="polite"></p>
+<div class="scan-privacy">🔒 Privacy first: photos are processed on your device. TinySize does not upload or store your documents. Your pages are cleared when you close or refresh this page.</div>
+</section>
+<div class="ad">ADVERTISEMENT</div>
+<section class="scan-guide"><h2>Tips for a clearer scan</h2><ul><li>Place the paper on a flat surface with good lighting.</li><li>Keep the phone parallel to the page and include all four edges.</li><li>Check that names, numbers and small text are readable before creating the PDF.</li><li>For identity documents, avoid sharing the resulting PDF with people you do not trust.</li></ul><p><strong>Note:</strong> This version captures and combines pages. It does not automatically detect document edges or correct perspective, so position the camera carefully.</p><div class="guide-links"><a href="../compress-pdf/">Compress PDF</a><a href="../resume-builder/">Resume Builder</a><a href="../compressor/">Image Compressor</a></div></section>
+</main>
+<footer><a class="brand" href="../"><b>t</b>Tiny<span>Size</span></a><p>Simple tools for images and documents.</p><div><a href="../about.html">About</a><a href="../privacy.html">Privacy Policy</a><a href="../contact.html">Contact</a></div><small>© <span id="year"></span> TinySize. All rights reserved.</small></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script><script src="app.js"></script>
+</body></html>
