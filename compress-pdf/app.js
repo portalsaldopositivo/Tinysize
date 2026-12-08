@@ -1,5 +1,6 @@
 (()=>{
-const $=id=>document.getElementById(id),input=$("pdf-file"),button=$("compress"),status=$("status"),mode=$("compression-mode");\nconst MAX_BYTES=10*1024*1024,MAX_PAGES=10;
+const $=id=>document.getElementById(id),input=$("pdf-file"),button=$("compress"),status=$("status"),mode=$("compression-mode");
+const MAX_BYTES=10*1024*1024,MAX_PAGES=10;
 $("year").textContent=new Date().getFullYear();
 if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 input.addEventListener("change",()=>{const file=input.files[0];button.disabled=!file;status.classList.remove("error");if(!file){status.textContent="";return}if(file.size>MAX_BYTES){button.disabled=true;status.textContent="This file is larger than 10 MB. Please choose a smaller PDF.";status.classList.add("error");return}status.textContent=file.name+" · "+size(file.size)+" · Maximum 10 pages.";});
