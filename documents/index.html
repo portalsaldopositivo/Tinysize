@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f9fc">
+<meta name="description" content="Free online PDF tools. Convert Word documents to PDF, extract PDF text into Word, and optimize PDF files in your browser.">
+<title>TinySize — Free PDF & Word Tools</title><link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="../style.css">
+</head><body>
+<header><a class="brand" href="../"><b>t</b>Tiny<span>Size</span></a><nav><a href="../">Image Tools</a><a href="#document-tools">Document Tools</a><a href="../about.html">About</a></nav></header>
+<main>
+<section class="hero"><small>✦ FREE ONLINE DOCUMENT TOOLS</small><h1>Your documents.<br><em>Made simpler.</em></h1><p>Convert Word and PDF files or optimize PDFs — free, right in your browser.</p></section>
+<section class="card doc-card" id="document-tools">
+<div class="doc-intro"><small>DOCUMENT TOOLS</small><h2>What would you like to do?</h2><p>Choose a tool, add your file, and download the result.</p></div>
+<div class="doc-tool-grid">
+<article class="doc-tool"><div class="doc-icon">W → PDF</div><h3>Word to PDF</h3><p>Convert DOCX documents into PDF files.</p><label class="doc-file">Choose Word file<input id="word-file" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label><button class="primary doc-action" id="word-to-pdf" disabled>Convert to PDF</button><small class="doc-status" id="word-status" aria-live="polite"></small></article>
+<article class="doc-tool"><div class="doc-icon">PDF → W</div><h3>PDF to Word</h3><p>Extract text from PDF and create an editable DOCX file.</p><label class="doc-file">Choose PDF file<input id="pdf-word-file" type="file" accept="application/pdf,.pdf"></label><button class="primary doc-action" id="pdf-to-word" disabled>Convert to Word</button><small class="doc-status" id="pdf-word-status" aria-live="polite"></small></article>
+<article class="doc-tool"><div class="doc-icon">PDF ↓</div><h3>Compress PDF</h3><p>Optimize and re-save PDF files to try to reduce file size.</p><label class="doc-file">Choose PDF file<input id="compress-pdf-file" type="file" accept="application/pdf,.pdf"></label><button class="primary doc-action" id="compress-pdf" disabled>Optimize PDF</button><small class="doc-status" id="compress-pdf-status" aria-live="polite"></small></article>
+</div>
+<p class="doc-privacy">🔒 Files are processed in your browser. They are not uploaded to TinySize.</p>
+</section>
+<section class="faq doc-faq"><small>IMPORTANT TO KNOW</small><h2>About document conversion</h2>
+<details><summary>Will PDF to Word keep the original layout?</summary><p>This tool extracts selectable text and places it into an editable Word document. Complex layouts, tables, columns, and images may not be preserved exactly.</p></details>
+<details><summary>Will PDF compression always make my file smaller?</summary><p>No. Results depend on the PDF. This basic optimizer may reduce file size in some cases, but scanned pages and embedded images may not shrink significantly. The original is kept if the optimized file is larger.</p></details>
+<details><summary>Are my documents private?</summary><p>Files are processed locally in your browser. Conversion libraries are loaded from trusted public CDNs, but your document contents are not sent to TinySize servers.</p></details>
+</section>
+</main>
+<footer><a class="brand" href="../"><b>t</b>Tiny<span>Size</span></a><p>Simple tools for images and documents.</p><div><a href="../">Image Tools</a><a href="../about.html">About</a><a href="../privacy.html">Privacy Policy</a><a href="../contact.html">Contact</a></div><small>© <span id="year"></span> TinySize. All rights reserved.</small></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.2/html2pdf.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/docx/8.5.0/docx.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="documents.js"></script></body></html>
