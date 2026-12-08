@@ -16,6 +16,8 @@
 @media(max-width:480px){.rb-category{font-size:.68rem;padding:9px 2px}.rb-templates{gap:7px}.rb-template{min-height:98px;padding:8px}.rb-template.active{padding:7px}.rb-template strong{font-size:.72rem}.rb-template span{font-size:.64rem}}
 @media print{#printArea .rb-profile-photo{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 
+
+.rb-choose-wrap{margin-top:16px;padding-top:15px;border-top:1px solid #edf0f4}.rb-choose-btn{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;background:#eef7f3;color:#12634f;border:1px solid #cce8dc}.rb-template-chooser{margin-top:18px;padding:16px;background:#f8fafc;border:1px solid #e5eaf0;border-radius:14px}.rb-template-chooser[hidden]{display:none!important}.rb-template-chooser h2{margin-bottom:6px}.rb-template-chooser .rb-templates{margin-bottom:0}.rb-template-chooser .rb-template{background:#fff}
 </style></head>
 <body>
 <header><a class="brand" href="../"><b>t</b>Tiny<span>Size</span></a><nav><a href="../#tools">All tools</a><a href="../about.html">About</a></nav></header>
@@ -24,16 +26,7 @@
 <section class="rb-intro"><small>✦ FREE RESUME BUILDER</small><h1>Build a resume that <em>opens doors.</em></h1><p>Create a clear, professional resume in minutes. Choose a template, add your details and save it as a PDF. Your information stays in your browser.</p></section>
 <div class="rb-layout">
 <section class="rb-panel">
-<h2>1. Choose your resume template</h2><p class="rb-muted">Select the layout that best matches your situation. You can switch templates at any time.</p>
-<div class="rb-category-tabs" role="group" aria-label="Resume categories">
-<button type="button" class="rb-category active" data-category="professional">Professional</button>
-<button type="button" class="rb-category" data-category="firstjob">First Job</button>
-<button type="button" class="rb-category" data-category="student">Student</button>
-<button type="button" class="rb-category" data-category="modern">Modern</button>
-</div>
-<p class="rb-gallery-note" id="galleryNote">Choose from 5 professional layouts. Select a design to preview it.</p>
-<div class="rb-templates" id="templateGallery"></div>
-<h2>2. Add your information</h2><p class="rb-muted">Complete the fields you have. Optional sections can be left blank.</p>
+<h2>1. Add your information</h2><p class="rb-muted">Complete the fields you have. Optional sections can be left blank.</p>
 <div class="rb-fields">
 <div class="rb-field full"><label for="name">Full name *</label><input id="name" placeholder="e.g. Jordan Smith"></div>
 <div class="rb-field"><label for="role">Target job title</label><input id="role" placeholder="e.g. Customer Service Assistant"></div>
@@ -60,6 +53,27 @@
 </div>
 <div class="rb-actions"><button type="button" class="rb-btn rb-primary" id="savePdf">Save resume as PDF ↓</button><button type="button" class="rb-btn rb-secondary" id="resetForm">Clear form</button></div>
 <p class="rb-hint">To save as PDF, choose “Save as PDF” in your browser’s print options. On some phones, this option is under the printer selection menu. Use a current browser for the best result.</p>
+<div class="rb-choose-wrap">
+<button type="button" class="rb-btn rb-secondary rb-choose-btn" id="toggleTemplates" aria-expanded="false" aria-controls="templateChooser">Choose a resume template <span aria-hidden="true">⌄</span></button>
+<div id="templateChooser" class="rb-template-chooser" hidden>
+<h2>2. Choose your resume template</h2>
+<p class="rb-muted">Choose a category, then select one of its five designs. The preview updates immediately.</p>
+<div class="rb-category-tabs" role="group" aria-label="Resume categories">
+<button type="button" class="rb-category active" data-category="professional">Professional</button>
+<button type="button" class="rb-category" data-category="firstjob">First Job</button>
+<button type="button" class="rb-category" data-category="student">Student</button>
+<button type="button" class="rb-category" data-category="modern">Modern</button>
+</div>
+<p class="rb-gallery-note" id="galleryNote">Choose from 5 professional layouts. Select a design to preview it.</p>
+<div class="rb-templates" id="templateGallery">
+<button type="button" class="rb-template active" data-template="pro-executive"><span class="rb-thumb" aria-hidden="true"></span><strong>Executive</strong><span>Classic, formal and confident</span></button>
+<button type="button" class="rb-template" data-template="pro-sidebar"><span class="rb-thumb" aria-hidden="true"></span><strong>Corporate Sidebar</strong><span>Structured two-column look</span></button>
+<button type="button" class="rb-template" data-template="pro-elegant"><span class="rb-thumb" aria-hidden="true"></span><strong>Elegant</strong><span>Refined typography and spacing</span></button>
+<button type="button" class="rb-template" data-template="pro-photo"><span class="rb-thumb" aria-hidden="true"></span><strong>Professional Photo</strong><span>Portrait with a polished header</span><span class="rb-photo-tag">PHOTO OPTIONAL</span></button>
+<button type="button" class="rb-template" data-template="pro-compact"><span class="rb-thumb" aria-hidden="true"></span><strong>Compact Professional</strong><span>More information in less space</span></button>
+</div>
+</div>
+</div>
 </section>
 <section class="rb-preview-shell">
 <div class="rb-preview-top"><strong>Live preview</strong><span class="rb-kicker">A4 DOCUMENT</span></div>
@@ -141,6 +155,14 @@ $("photoField").hidden=!template.photo;
 }
 fields.forEach(id=>$(id).addEventListener("input",render));
 document.querySelectorAll("[data-category]").forEach(b=>b.addEventListener("click",()=>{category=b.dataset.category;const first=models.find(m=>m.category===category);if(first)template=first;drawGallery();render()}));
+$("toggleTemplates").addEventListener("click",()=>{
+const panel=$("templateChooser");
+const opening=panel.hidden;
+panel.hidden=!opening;
+$("toggleTemplates").setAttribute("aria-expanded",String(opening));
+$("toggleTemplates").innerHTML=opening?"Close templates <span aria-hidden='true'>⌃</span>":"Choose a resume template <span aria-hidden='true'>⌄</span>";
+if(opening){drawGallery();panel.scrollIntoView({behavior:"smooth",block:"nearest"});}
+});
 $("photo").addEventListener("change",e=>{
 const file=e.target.files&&e.target.files[0];if(!file){photoData="";render();return}
 if(!file.type.startsWith("image/")){alert("Please choose an image file.");e.target.value="";return}
