@@ -29,6 +29,23 @@
 .coming-soon{display:inline-block;margin-top:10px;padding:5px 9px;border-radius:20px;background:#f1f4f9;color:#64748b;font-size:9px;font-weight:800}
 .home-guides{margin-top:78px}
 @media(max-width:620px){.premium-section,.commercial-section{padding:0 14px;margin-top:55px}.premium-heading h2,.commercial-heading h2{font-size:24px}.premium-grid,.commercial-grid{grid-template-columns:1fr;gap:11px}.premium-card,.commercial-card{padding:15px;gap:13px}.commercial-art{flex-basis:94px;height:94px}.home-guides{margin-top:58px}}
+
+/* Unified four-card section for additional free and upcoming tools */
+.more-tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;max-width:820px;margin:0 auto}
+.more-tool-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;background:#fff;border:1px solid #e3e9f2;border-radius:16px;transition:transform .2s,border-color .2s,box-shadow .2s}
+a.more-tool-card:hover{transform:translateY(-3px);border-color:#bdcafa;box-shadow:0 12px 30px rgba(39,73,145,.09)}
+.more-tool-visual,.more-tool-placeholder{height:130px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#eef3ff,#f8faff)}
+.more-tool-visual img{width:100%;height:100%;object-fit:cover}
+.more-tool-placeholder{flex-direction:column;gap:5px;color:#3867f5;background:linear-gradient(135deg,#eef2ff,#f5efff)}
+.more-tool-placeholder span{font-size:35px;font-weight:800}
+.more-tool-placeholder small{font-size:9px;font-weight:850;letter-spacing:1.3px}
+.file-placeholder{background:linear-gradient(135deg,#eaf8f1,#f1fbf7);color:#25835d}
+.more-tool-copy{padding:17px 19px 19px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
+.more-tool-copy h3{font-size:17px;margin:7px 0}
+.more-tool-copy p{font-size:12px;line-height:1.65;color:#718096;margin:0 0 14px;flex:1}
+.more-tool-copy strong{font-size:11px;color:#3867f5}
+.more-tool-copy em{font-style:normal;font-size:10px;font-weight:800;color:#718096;background:#f1f4f9;border-radius:20px;padding:5px 9px}
+@media(max-width:620px){.more-tools-grid{grid-template-columns:1fr;gap:12px}.more-tool-visual,.more-tool-placeholder{height:145px}.more-tool-copy{padding:16px}}
 </style></head>
 <body>
 <header><a class="brand" href="./"><b>t</b>Tiny<span>Size</span></a><nav><a href="#tools">Tools</a><a href="#premium-tools">Premium</a><a href="#shop">Shop</a><a href="#journal">Journal</a></nav></header>
@@ -41,8 +58,8 @@
 <a class="portal-tool tool-resume" href="resume-builder/"><div class="portal-visual" aria-hidden="true"><img src="assets/resume-builder.svg" alt="" loading="lazy"></div><div class="tool-card-copy"><span class="tool-kicker">CAREER TOOL</span><h3>Resume Builder</h3><p>Create a professional resume for your next opportunity.</p><span class="tool-open">Build your resume →</span></div></a>
 <a class="portal-tool tool-scanner" href="document-scanner/"><div class="portal-visual" aria-hidden="true"><img src="assets/document-scanner.svg" alt="" loading="lazy"></div><div class="tool-card-copy"><span class="tool-kicker">DOCUMENT TOOL</span><h3>Document Scanner</h3><p>Scan paper documents with your phone and save them as PDF.</p><span class="tool-open">Scan to PDF →</span></div></a>
 <a class="portal-tool tool-compress" href="compress-pdf/"><div class="portal-visual" aria-hidden="true"><img src="assets/compress-pdf.svg" alt="" loading="lazy"></div><div class="tool-card-copy"><span class="tool-kicker">PDF TOOL</span><h3>Compress PDF</h3><p>Optimize small PDFs such as resumes, cover letters and job application documents.</p><span class="tool-open">Compress PDF →</span></div></a>
-<a class="portal-tool tool-career" href="my-career-path/"><div class="portal-visual" aria-hidden="true"><img src="assets/my-career-path.svg" alt="" loading="lazy"></div><div class="tool-card-copy"><span class="tool-kicker">CAREER DISCOVERY</span><h3>My Career Path</h3><p>Explore career areas that may match your interests and strengths.</p><span class="tool-open">Explore your path →</span></div></a>
-<a class="portal-tool tool-interview" href="quick-interview-practice/"><div class="portal-visual" aria-hidden="true"><img src="assets/quick-interview.svg" alt="" loading="lazy"></div><div class="tool-card-copy"><span class="tool-kicker">INTERVIEW PRACTICE</span><h3>Quick Interview Practice</h3><p>Practise common job interview questions and prepare your answers.</p><span class="tool-open">Start practising →</span></div></a>
+
+
 
 
 </div>
@@ -50,10 +67,12 @@
 </section>
 
 <section class="premium-section" id="premium-tools">
-<div class="premium-heading"><small>COMING SOON · PREMIUM</small><h2>More powerful tools</h2><p>Advanced tools with extra features for people who need more from their everyday workflow.</p></div>
-<div class="premium-grid">
-<article class="premium-card"><div class="premium-symbol">✦</div><div><span>IN DEVELOPMENT</span><h3>Employment Organizer</h3><p>Structured job-search support, interview practice and guided answers.</p></div></article>
-<article class="premium-card"><div class="premium-symbol">▦</div><div><span>IN DEVELOPMENT</span><h3>Advanced File Tools</h3><p>More ways to manage, prepare and work with your documents.</p></div></article>
+<div class="premium-heading"><small>MORE TINYSIZE TOOLS</small><h2>Explore more tools</h2><p>Free career tools you can use now, plus advanced tools currently in development.</p></div>
+<div class="more-tools-grid">
+<a class="more-tool-card" href="my-career-path/"><div class="more-tool-visual"><img src="assets/my-career-path.svg" alt="" loading="lazy"></div><div class="more-tool-copy"><span class="tool-kicker">FREE · CAREER DISCOVERY</span><h3>My Career Path</h3><p>Explore career areas that may match your interests and strengths.</p><strong>Explore your path →</strong></div></a>
+<a class="more-tool-card" href="quick-interview-practice/"><div class="more-tool-visual"><img src="assets/quick-interview.svg" alt="" loading="lazy"></div><div class="more-tool-copy"><span class="tool-kicker">FREE · INTERVIEW PRACTICE</span><h3>Quick Interview Practice</h3><p>Practise common job interview questions and prepare your answers.</p><strong>Start practising →</strong></div></a>
+<article class="more-tool-card"><div class="more-tool-placeholder"><span>✦</span><small>COMING SOON</small></div><div class="more-tool-copy"><span class="tool-kicker">PREMIUM · IN DEVELOPMENT</span><h3>Employment Organizer</h3><p>Structured job-search support, interview practice and guided answers.</p><em>In development</em></div></article>
+<article class="more-tool-card"><div class="more-tool-placeholder file-placeholder"><span>▦</span><small>COMING SOON</small></div><div class="more-tool-copy"><span class="tool-kicker">PREMIUM · IN DEVELOPMENT</span><h3>Advanced File Tools</h3><p>More ways to manage, prepare and work with your documents.</p><em>In development</em></div></article>
 </div></section>
 <section class="commercial-section" id="shop">
 <div class="commercial-heading"><small>THE TINYSIZE SHOP</small><h2>Digital guides for practical everyday needs</h2><p>Discover useful eBooks and digital resources created to help you learn, organize and get things done.</p></div>
