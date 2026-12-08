@@ -18,6 +18,23 @@
 
 
 .rb-choose-wrap{margin-top:16px;padding-top:15px;border-top:1px solid #edf0f4}.rb-choose-btn{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;background:#eef7f3;color:#12634f;border:1px solid #cce8dc}.rb-template-chooser{margin-top:18px;padding:16px;background:#f8fafc;border:1px solid #e5eaf0;border-radius:14px}.rb-template-chooser[hidden]{display:none!important}.rb-template-chooser h2{margin-bottom:6px}.rb-template-chooser .rb-templates{margin-bottom:0}.rb-template-chooser .rb-template{background:#fff}
+
+/* Additional polished resume layouts */
+.rb-preview.style-navy{border-top:13px solid #203b5b}.rb-preview.style-navy h1{color:#203b5b}.rb-preview.style-navy h3{color:#203b5b;border-bottom:1px solid #d9e1ea;padding-bottom:5px}
+.rb-preview.style-grid{background-image:linear-gradient(#f4f7fa 1px,transparent 1px);background-size:100% 34px}.rb-preview.style-grid h1{letter-spacing:-.7px}.rb-preview.style-grid .rb-contact{border-bottom:1px solid #b8c5d3}
+.rb-preview.style-expertise{border-left:7px solid #49677f}.rb-preview.style-expertise h3{color:#49677f}
+.rb-preview.style-banner{padding-top:42px}.rb-preview.style-banner h1{background:#edf2f7;padding:16px 18px;margin:0 -18px 8px;color:#243c53}.rb-preview.style-banner .rb-role{padding-left:2px}
+.rb-preview.style-functional{border-top:7px solid #2f766c}.rb-preview.style-functional h3{color:#2f766c}
+.rb-preview.style-community{background:linear-gradient(90deg,#f0f7f4 0 22%,#fff 22%)}.rb-preview.style-community h3{color:#286b58}
+.rb-preview.style-steps h3{background:#eef3f8;padding:6px 8px;color:#344e68}.rb-preview.style-steps h1{color:#344e68}
+.rb-preview.style-blue{border-top:8px solid #2b6f9c}.rb-preview.style-blue h1{color:#245b86}.rb-preview.style-blue h3{color:#245b86}
+.rb-preview.style-research{font-family:Georgia,serif}.rb-preview.style-research h1{color:#293d57}.rb-preview.style-research h3{border-bottom:1px solid #cbd5e1;padding-bottom:5px;color:#425c78}
+.rb-preview.style-intern{border-left:8px solid #547d9d}.rb-preview.style-intern h3{color:#3c6688}
+.rb-preview.style-creative{background:linear-gradient(135deg,#fff 0 86%,#f2eff8 86%)}.rb-preview.style-creative h1{color:#5c4b75}.rb-preview.style-creative h3{color:#6b5688}
+.rb-preview.style-editorial{font-family:Georgia,serif}.rb-preview.style-editorial h1{font-size:32px;letter-spacing:-1px}.rb-preview.style-editorial .rb-role{font-family:Arial,sans-serif;color:#526477}.rb-preview.style-editorial h3{color:#354b60;border-bottom:1px solid #d8e0e8;padding-bottom:5px}
+.rb-preview.style-rail{border-left:12px solid #245b66;padding-left:28px}.rb-preview.style-rail h3{color:#245b66}
+.rb-preview.style-mono{border-top:8px solid #202a35;color:#202a35}.rb-preview.style-mono .rb-role,.rb-preview.style-mono h3{color:#202a35}.rb-preview.style-mono .rb-contact{border-color:#202a35}
+.rb-preview.style-coral{border-top:9px solid #c56d5d}.rb-preview.style-coral .rb-role,.rb-preview.style-coral h3{color:#a95346}
 </style></head>
 <body>
 <header><a class="brand" href="../"><b>t</b>Tiny<span>Size</span></a><nav><a href="../#tools">All tools</a><a href="../about.html">About</a></nav></header>
@@ -33,7 +50,7 @@
 <div class="rb-field"><label for="location">City / Country</label><input id="location" placeholder="e.g. Luanda, Angola"></div>
 <div class="rb-field"><label for="email">Email address</label><input id="email" type="email" placeholder="you@example.com"></div>
 <div class="rb-field"><label for="phone">Phone number</label><input id="phone" placeholder="+244 ..."></div>
-<div class="rb-field full rb-photo-field" id="photoField" hidden><label for="photo">Profile photo (optional — available in 2 templates)</label><input id="photo" type="file" accept="image/*"><small class="rb-photo-help">Choose a clear head-and-shoulders photo. It stays on your device.</small></div>
+<div class="rb-field full rb-photo-field" id="photoField" hidden><label for="photo">Profile photo (optional — available in 2 templates)</label><input id="photo" type="file" accept="image/*"><small class="rb-photo-help">Optional photo. It is used only in this page preview and PDF; it is not uploaded or saved by TinySize. It disappears when you leave or refresh this page.</small></div>
 <div class="rb-field full"><label for="summary">Professional summary</label><textarea id="summary" placeholder="Write 2–4 sentences about your strengths, experience and career goals."></textarea></div>
 </div>
 <div class="rb-section-title">Work experience</div>
@@ -95,21 +112,37 @@ const models=[
 {id:"pro-elegant",category:"professional",name:"Elegant",desc:"Refined typography and spacing",style:"elegant"},
 {id:"pro-photo",category:"professional",name:"Professional Photo",desc:"Portrait with a polished header",style:"photo",photo:true},
 {id:"pro-compact",category:"professional",name:"Compact Professional",desc:"More information in less space",style:"compact"},
+{id:"pro-navy",category:"professional",name:"Navy Executive",desc:"Formal navy header and clear sections",style:"navy"},
+{id:"pro-grid",category:"professional",name:"Swiss Grid",desc:"Precise alignment and strong hierarchy",style:"grid"},
+{id:"pro-expertise",category:"professional",name:"Expertise Columns",desc:"Skills and details in balanced columns",style:"expertise"},
+{id:"pro-header",category:"professional",name:"Signature Header",desc:"Distinctive name banner with clean body",style:"banner"},
 {id:"job-clean",category:"firstjob",name:"Clean Starter",desc:"Simple and easy to scan",style:"clean"},
 {id:"job-skills",category:"firstjob",name:"Skills First",desc:"Highlights strengths and abilities",style:"skills"},
 {id:"job-timeline",category:"firstjob",name:"Experience Timeline",desc:"Organised education and activities",style:"timeline"},
 {id:"job-classic",category:"firstjob",name:"Classic Entry",desc:"Traditional entry-level format",style:"executive"},
 {id:"job-minimal",category:"firstjob",name:"Minimal Starter",desc:"A neat one-page design",style:"minimal"},
+{id:"job-functional",category:"firstjob",name:"Functional Starter",desc:"Transferable skills take the lead",style:"functional"},
+{id:"job-volunteer",category:"firstjob",name:"Community Experience",desc:"Highlights volunteering and practical work",style:"community"},
+{id:"job-steps",category:"firstjob",name:"First Opportunity",desc:"Clear sections for a first application",style:"steps"},
+{id:"job-blue",category:"firstjob",name:"Blue Accent",desc:"A confident, approachable entry CV",style:"blue"},
 {id:"student-blue",category:"student",name:"Student Blue",desc:"Designed for education and training",style:"student"},
 {id:"student-academic",category:"student",name:"Academic",desc:"Focus on qualifications and courses",style:"academic"},
 {id:"student-portfolio",category:"student",name:"Projects & Portfolio",desc:"Showcase projects and volunteering",style:"portfolio"},
 {id:"student-clean",category:"student",name:"Graduate Clean",desc:"For recent graduates",style:"clean"},
 {id:"student-compact",category:"student",name:"Student Compact",desc:"Simple layout for limited experience",style:"compact"},
+{id:"student-research",category:"student",name:"Research & Awards",desc:"Space for research, awards and courses",style:"research"},
+{id:"student-intern",category:"student",name:"Internship Ready",desc:"Emphasises potential and learning",style:"intern"},
+{id:"student-creative",category:"student",name:"Creative Graduate",desc:"A polished layout for creative projects",style:"creative"},
+{id:"student-photo",category:"student",name:"Graduate Profile",desc:"Optional portrait with academic details",style:"photo",photo:true},
 {id:"modern-bold",category:"modern",name:"Bold Modern",desc:"Strong headings and contrast",style:"bold"},
 {id:"modern-split",category:"modern",name:"Split Layout",desc:"Distinctive two-zone design",style:"split"},
 {id:"modern-photo",category:"modern",name:"Modern Profile Photo",desc:"Modern design with optional portrait",style:"photo",photo:true},
 {id:"modern-minimal",category:"modern",name:"Modern Minimal",desc:"Airy, understated and clean",style:"minimal"},
-{id:"modern-green",category:"modern",name:"Modern Green",desc:"Fresh accent and balanced spacing",style:"modern"}
+{id:"modern-green",category:"modern",name:"Modern Green",desc:"Fresh accent and balanced spacing",style:"modern"},
+{id:"modern-editorial",category:"modern",name:"Editorial",desc:"Typography-led, magazine-inspired layout",style:"editorial"},
+{id:"modern-rail",category:"modern",name:"Accent Rail",desc:"Vertical colour rail and crisp sections",style:"rail"},
+{id:"modern-mono",category:"modern",name:"Monochrome",desc:"Black-and-white professional finish",style:"mono"},
+{id:"modern-coral",category:"modern",name:"Creative Coral",desc:"Warm accent with a structured layout",style:"coral"}
 ];
 let category="professional";
 let template=models[0];
