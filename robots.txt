@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-# Add Sitemap: https://YOUR-DOMAIN/sitemap.xml after choosing the domain.
+
+Sitemap: https://tinysize.portalsaldopositivo.workers.dev/sitemap.xml
