@@ -17,7 +17,7 @@ throw Error("Could not load "+globalName+". Please check your connection and try
 }
 async function ensureLibraries(){
 await loadLibrary("pdfjsLib",["https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js","https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js","https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.min.js"]);
-if(!window.docx)await loadLibrary("docx",["https://cdnjs.cloudflare.com/ajax/libs/docx/8.5.0/docx.umd.min.js","https://cdn.jsdelivr.net/npm/docx@8.5.0/dist/index.umd.js","https://unpkg.com/docx@8.5.0/dist/index.umd.js"]);
+if(!window.docx)await loadLibrary("docx",["https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js","https://unpkg.com/docx@8.5.0/build/index.umd.js","https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.min.js","https://cdnjs.cloudflare.com/ajax/libs/docx/8.5.0/docx.umd.min.js"]);
 pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 }
 await ensureLibraries();
