@@ -2,31 +2,18 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f7f9fc">
-<meta name="description" content="Compress JPG, PNG and WebP images individually or in batches. Free, private image compression in your browser.">
-<title>TinySize — Free Image Compressor</title><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"TinySize Image Compressor","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<meta name="description" content="Free online tools to compress images, convert Word and PDF documents, and optimize files privately in your browser.">
+<title>TinySize — Free Online Image & Document Tools</title>
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="style.css">
 </head><body>
-<header><a class="brand" href="./"><b>t</b>Tiny<span>Size</span></a><nav><a href="#tool">Image Tools</a><a href="documents.html">Document Tools</a><a href="#how">How it works</a></nav></header>
+<header><a class="brand" href="./"><b>t</b>Tiny<span>Size</span></a><nav><a href="compressor/">Image Compressor</a><a href="documents/">Document Tools</a><a href="about.html">About</a></nav></header>
 <main>
-<section class="hero"><small>✦ FREE ONLINE IMAGE TOOL</small><h1>Smaller images.<br><em>Bigger possibilities.</em></h1><p>Compress one image or a whole batch — privately, quickly, and for free. Your files never leave your device.</p></section>
-<section class="card" id="tool"><div class="head"><div><small>IMAGE COMPRESSOR</small><h2>Compress your images</h2><p>Select multiple images and process them together.</p></div><label class="privacy">● Files stay on your device</label></div>
-<label class="drop" id="drop" for="file"><input id="file" type="file" accept="image/jpeg,image/png,image/webp" multiple><b class="upload">↑</b><strong>Drop your images here</strong><span>or <u>browse files</u></span><small>JPG, PNG or WebP · Maximum 20 MB per image · Up to 30 images</small></label>
-<div id="editor" class="hidden"><div class="batch-head"><strong id="batch-count">0 images selected</strong><button id="add-more" type="button">+ Add more</button><button id="clear-all" type="button">Clear all</button></div><div id="queue" class="queue"></div>
-<div class="setting"><strong>Compression settings (applied to all images)</strong><div class="presets"><button data-kb="20">20 KB</button><button data-kb="50">50 KB</button><button data-kb="100" class="chosen">100 KB</button><button data-kb="200">200 KB</button><button data-kb="500">500 KB</button><button data-kb="1024">1 MB</button></div>
-<label class="custom">Custom limit per image <span><input id="target" type="number" min="5" max="20000" value="100"> KB</span></label>
-<label class="custom">Output format <select id="format"><option value="image/webp">WebP — recommended</option><option value="image/jpeg">JPG</option><option value="image/png">PNG — lossless</option></select></label></div>
-<button class="primary" id="compress" type="button">Compress all images →</button><p id="status" role="status" aria-live="polite"></p>
-<div id="batch-result" class="result hidden"><strong>✓ Batch complete</strong><div class="stats"><div>Images processed<b id="done-count">—</b></div><div>Original total<b id="total-before">—</b></div><div>New total<b id="total-after">—</b></div></div><p id="batch-summary"></p><div id="downloads" class="downloads"></div><button id="download-all" class="primary" type="button">Download all images ↓</button><button id="start-over" type="button">Start a new batch</button><small>Some browsers may ask you to allow multiple downloads.</small></div>
-</div><p class="foot">🔒 Your images are processed locally in your browser. TinySize does not receive or store your files.</p></section>
-<section class="card doc-teaser"><div><small>ALSO AVAILABLE</small><h2>Need to work with documents?</h2><p>Convert Word to PDF, PDF to Word, or optimize a PDF — all free.</p><a class="primary doc-link" href="documents.html">Explore Document Tools →</a></div></section>
-<div class="ad" aria-label="Advertisement">ADVERTISEMENT<!-- Add approved ad tag here only after network approval. --></div>
-<section id="how" class="features"><small>SIMPLE BY DESIGN</small><h2>Everything you need. Nothing you don't.</h2><div class="grid"><article><b>◎</b><h3>Batch compression</h3><p>Compress multiple images with the same settings in one go.</p></article><article><b>⌁</b><h3>Private by default</h3><p>Your images stay on your device. No account and no server uploads.</p></article><article><b>↯</b><h3>Choose your target</h3><p>Set a size limit for each image and review the result before downloading.</p></article></div></section>
-<section class="steps"><div><b>01</b><strong>Select images</strong><p>Choose one image or up to 30 JPG, PNG, or WebP files.</p></div><div><b>02</b><strong>Set your preferences</strong><p>Choose a target size and output format.</p></div><div><b>03</b><strong>Compress and save</strong><p>Process the batch and download your optimized images.</p></div></section>
-<section class="faq"><small>GOOD TO KNOW</small><h2>Frequently asked questions</h2>
-<details><summary>Is TinySize free?</summary><p>Yes. There is no account or subscription required.</p></details>
-<details><summary>Are my images uploaded?</summary><p>No. Processing happens in your browser on your device.</p></details>
-<details><summary>Can every image reach my exact target?</summary><p>Not always. Some images cannot reach a very small target without significant quality loss. Try a larger target or resize the image first.</p></details>
-<details><summary>Which formats are supported?</summary><p>JPG, PNG, and WebP input. Output can be WebP, JPG, or PNG. Animated images and SVG are not supported.</p></details>
-<details><summary>Does compression reduce quality?</summary><p>JPG and WebP may reduce visual quality. PNG is lossless but may not become smaller. Review each result before downloading.</p></details></section>
-</main><footer><a class="brand" href="./"><b>t</b>Tiny<span>Size</span></a><p>Make your images fit. Keep your files private.</p><div><a href="about.html">About</a><a href="privacy.html">Privacy Policy</a><a href="contact.html">Contact</a></div><small>© <span id="year"></span> TinySize. All rights reserved.</small></footer>
-<script src="app.js"></script></body></html>
+<section class="hero"><small>✦ FREE ONLINE TOOLS</small><h1>Make files smaller.<br><em>Make work simpler.</em></h1><p>Simple, free tools for your images and documents. Process files in your browser and keep them on your device.</p></section>
+<section class="card portal-card"><div class="doc-intro"><small>CHOOSE YOUR TOOL</small><h2>What would you like to do?</h2><p>Two focused workspaces. No account required.</p></div>
+<div class="portal-grid">
+<a class="portal-tool" href="compressor/"><div class="portal-icon">IMG</div><h3>Image Compressor</h3><p>Compress JPG, PNG and WebP images individually or in batches. Choose a target size and download optimized images.</p><span>Open Image Compressor →</span></a>
+<a class="portal-tool" href="documents/"><div class="portal-icon">PDF</div><h3>Document Tools</h3><p>Convert Word documents to PDF, extract PDF text into Word, and optimize PDF files.</p><span>Open Document Tools →</span></a>
+</div><p class="doc-privacy">🔒 Your files are processed locally in your browser. TinySize does not receive or store your documents.</p></section>
+<section class="features portal-features"><small>PRIVATE BY DESIGN</small><h2>Useful tools, without the clutter.</h2><div class="grid"><article><b>◎</b><h3>Easy to use</h3><p>Clear tools with straightforward steps and no unnecessary options.</p></article><article><b>⌁</b><h3>Privacy first</h3><p>Your files are processed on your device, not uploaded to TinySize.</p></article><article><b>↯</b><h3>Free to use</h3><p>Start using the available tools without creating an account.</p></article></div></section>
+</main><footer><a class="brand" href="./"><b>t</b>Tiny<span>Size</span></a><p>Simple tools for images and documents.</p><div><a href="about.html">About</a><a href="privacy.html">Privacy Policy</a><a href="contact.html">Contact</a></div><small>© <span id="year"></span> TinySize. All rights reserved.</small></footer>
+<script>document.getElementById("year").textContent=new Date().getFullYear();</script></body></html>
