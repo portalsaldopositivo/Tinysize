@@ -13,7 +13,7 @@ const baseName=name=>name.replace(/\.(pdf|epub)$/i,"");
 function setModeOptions(epub){
   mode.innerHTML=epub
     ? '<option value="gentle">High quality — recommended for illustrated books</option><option value="balanced">Balanced — more space savings</option>'
-    : '<option value="balanced">Balanced — recommended for scanned PDFs</option><option value="strong">Strong — smaller file, softer text</option><option value="maximum">Maximum — smallest file, lower quality</option><option value="preserve">Light cleanup — preserve selectable text</option>';
+    : '<option value="preserve">Light cleanup — safest, keeps selectable text</option><option value="balanced">Balanced — converts pages to images</option><option value="strong">Strong — smaller file, softer text</option><option value="maximum">Maximum — smallest file, lower quality</option>';
   mode.disabled=false;
   $("compress").textContent=epub?"Optimize EPUB →":"Compress PDF →";
 }
