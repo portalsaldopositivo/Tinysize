@@ -103,7 +103,7 @@ async function optimizeEpub(file){
           const ctx=canvas.getContext("2d",{alpha:isPng});
           if(!isPng){ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height)}
           ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
-          const smaller=await canvasBlob(canvas,isPng?"image/png":"image/jpeg",isPng?undefined:(gentle?.93:.88));
+          const smaller=await canvasBlob(canvas,isPng?"image/png":"image/jpeg",isPng?undefined:(gentle ? 0.93 : 0.88));
           if(smaller.size<data.byteLength*0.99){data=new Uint8Array(await smaller.arrayBuffer());optimized++}
           canvas.width=canvas.height=1;
         }
