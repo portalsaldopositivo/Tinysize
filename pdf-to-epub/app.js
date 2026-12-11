@@ -21,7 +21,7 @@ input.addEventListener("change",()=>{
 document.querySelectorAll('input[name="format"]').forEach(el=>el.addEventListener("change",()=>{$("quality-wrap").hidden=mode()!=="fixed"}));
 function addNav(zip,title,count){
  const links=Array.from({length:count},(_,i)=>'<li><a href="page-'+pad(i+1)+'.xhtml">Page '+(i+1)+'</a></li>').join("");
- zip.file("nav.xhtml",'<?xml version="1.0" encoding="UTF-8"?><html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="en" xml:lang="en"><head><title>'+esc(title)+' contents</title></head><body><nav epub:type="toc" id="toc"><h1>Contents</h1><ol>'+links+'</ol></nav></body></html>');
+ zip.file("OEBPS/nav.xhtml",'<?xml version="1.0" encoding="UTF-8"?><html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="en" xml:lang="en"><head><title>'+esc(title)+' contents</title></head><body><nav epub:type="toc" id="toc"><h1>Contents</h1><ol>'+links+'</ol></nav></body></html>');
 }
 function addPackage(zip,title,count,kind){
  const manifest=['<item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>','<item id="css" href="styles/book.css" media-type="text/css"/>'];
@@ -32,7 +32,7 @@ function addPackage(zip,title,count,kind){
   if(kind==="fixed")manifest.push('<item id="img'+i+'" href="images/page-'+pad(i)+'.jpg" media-type="image/jpeg"/>');
  }
  const layout=kind==="fixed"?'<meta property="rendition:layout">pre-paginated</meta><meta property="rendition:orientation">auto</meta><meta property="rendition:spread">auto</meta>':"";
- const opf='<?xml version="1.0" encoding="UTF-8"?><package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="pub-id" xml:lang="en"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="pub-id">urn:tinysize:'+crypto.randomUUID()+'</dc:identifier><dc:title>'+esc(title)+'</dc:title><dc:language>en</dc:language><meta property="dcterms:modified">'+new Date().toISOString().replace(/\.\d{3}Z$/,"Z")+'</meta>'+layout+'</metadata><manifest>'+manifest.join("")+'</manifest><spine>'+spine.join("")+'</spine></package>';
+ const opf='<?xml version="1.0" encoding="UTF-8"?><package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="pub-id" xml:lang="en" prefix="rendition: http://www.idpf.org/vocab/rendition/#"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="pub-id">urn:tinysize:'+crypto.randomUUID()+'</dc:identifier><dc:title>'+esc(title)+'</dc:title><dc:language>en</dc:language><meta property="dcterms:modified">'+new Date().toISOString().replace(/\.\d{3}Z$/,"Z")+'</meta>'+layout+'</metadata><manifest>'+manifest.join("")+'</manifest><spine>'+spine.join("")+'</spine></package>';
  zip.file("OEBPS/content.opf",opf);
 }
 function xhtmlPage(title,body,viewport){
@@ -84,7 +84,7 @@ async function convert(file){
  status.textContent="Building EPUB file…";
  const blob=await zip.generateAsync({type:"blob",mimeType:"application/epub+zip",compression:"DEFLATE",compressionOptions:{level:5},streamFiles:true},meta=>{if(meta.percent%20<1)status.textContent="Building EPUB file… "+Math.round(meta.percent)+"%"});
  const check=await JSZip.loadAsync(blob,{checkCRC32:true});
- if(await check.file("mimetype").async("string")!=="application/epub+zip"||!check.file("META-INF/container.xml")||!check.file("OEBPS/content.opf")||!check.file("nav.xhtml")&& !check.file("OEBPS/nav.xhtml"))throw Error("The generated EPUB did not pass its package check.");
+ if(await check.file("mimetype").async("string")!=="application/epub+zip"||!check.file("META-INF/container.xml")||!check.file("OEBPS/content.opf")||!check.file("OEBPS/nav.xhtml"))throw Error("The generated EPUB did not pass its package check.");
  const opf=await check.file("OEBPS/content.opf").async("string");
  if(!opf.includes('id="p'+pdf.numPages+'"'))throw Error("The EPUB package is missing a page entry.");
  const bytes=new Uint8Array(await blob.slice(0,30).arrayBuffer()),view=new DataView(bytes.buffer),nameLen=view.getUint16(26,true),firstName=new TextDecoder().decode(new Uint8Array(await blob.slice(30,30+nameLen).arrayBuffer()));
