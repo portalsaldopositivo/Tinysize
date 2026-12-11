@@ -1,7 +1,7 @@
 (()=>{
 const $=id=>document.getElementById(id);
 const input=$("pdf-file"),button=$("compress"),status=$("status"),mode=$("compression-mode");
-const MAX_BYTES=50*1024*1024,MAX_PAGES=30;
+const MAX_BYTES=100*1024*1024,MAX_PAGES=30;
 $("year").textContent=new Date().getFullYear();
 if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
@@ -12,9 +12,9 @@ const baseName=name=>name.replace(/\.(pdf|epub)$/i,"");
 
 function setModeOptions(epub){
   mode.innerHTML=epub
-    ? '<option value="epub">Optimize images inside EPUB</option>'
+    ? '<option value="gentle">High quality — recommended for illustrated books</option><option value="balanced">Balanced — more space savings</option>'
     : '<option value="balanced">Balanced — recommended for scanned PDFs</option><option value="strong">Strong — smaller file, softer text</option><option value="maximum">Maximum — smallest file, lower quality</option><option value="preserve">Light cleanup — preserve selectable text</option>';
-  mode.disabled=epub;
+  mode.disabled=false;
   $("compress").textContent=epub?"Optimize EPUB →":"Compress PDF →";
 }
 input.addEventListener("change",()=>{
@@ -22,7 +22,7 @@ input.addEventListener("change",()=>{
   if(!file){status.textContent="";return}
   const epub=isEpub(file),valid=epub||file.type==="application/pdf"||/\.pdf$/i.test(file.name);
   if(!valid){button.disabled=true;status.textContent="Choose a PDF or EPUB file.";status.classList.add("error");return}
-  if(file.size>MAX_BYTES){button.disabled=true;status.textContent="This file is larger than 50 MB. Please choose a smaller file.";status.classList.add("error");return}
+  if(file.size>MAX_BYTES){button.disabled=true;status.textContent="This file is larger than 100 MB. Please choose a smaller file.";status.classList.add("error");return}
   setModeOptions(epub);
   status.textContent=file.name+" · "+size(file.size)+(epub?" · EPUB book":" · PDF · Maximum 30 pages");
 });
@@ -55,54 +55,84 @@ async function compressPdf(file){
     const jpg=await canvasBlob(canvas,"image/jpeg",preset.quality),image=await out.embedJpg(await jpg.arrayBuffer());
     const newPage=out.addPage([base.width,base.height]);
     newPage.drawImage(image,{x:0,y:0,width:base.width,height:base.height});
-    canvas.width=canvas.height=1;
-    page.cleanup();
+    canvas.width=canvas.height=1;page.cleanup();
   }
   const bytes=await out.save({useObjectStreams:true});
   return new Blob([bytes],{type:"application/pdf"});
 }
+async function validateEpub(zip,expectedPaths){
+  const mime=zip.file("mimetype");
+  if(!mime||await mime.async("string")!=="application/epub+zip")throw Error("EPUB validation failed: the required mimetype entry is missing or invalid.");
+  const container=zip.file("META-INF/container.xml");
+  if(!container)throw Error("EPUB validation failed: META-INF/container.xml is missing.");
+  const xmlText=await container.async("text");
+  const doc=new DOMParser().parseFromString(xmlText,"application/xml");
+  if(doc.querySelector("parsererror"))throw Error("EPUB validation failed: container.xml could not be read.");
+  const rootfile=doc.querySelector("rootfile[full-path]");
+  const opfPath=rootfile&&rootfile.getAttribute("full-path");
+  if(!opfPath||!zip.file(opfPath))throw Error("EPUB validation failed: the book package file could not be found.");
+  for(const path of expectedPaths)if(!zip.file(path))throw Error("EPUB validation failed: a book resource is missing ("+path+").");
+  return true;
+}
 async function optimizeEpub(file){
   if(!window.JSZip)throw Error("The EPUB engine could not load. Check your internet connection.");
-  const source=await JSZip.loadAsync(file),output=new JSZip();
+  const source=await JSZip.loadAsync(file,{checkCRC32:true}),output=new JSZip();
+  await validateEpub(source,["mimetype","META-INF/container.xml"]);
+  const entries=[];source.forEach((path,entry)=>entries.push({path,entry}));
   const mime=source.file("mimetype");
-  if(!mime)throw Error("This EPUB is missing its required mimetype file and may be invalid.");
-  output.file("mimetype",await mime.async("string"),{compression:"STORE"});
-  const entries=[];source.forEach((path,entry)=>{if(path!=="mimetype"&&!entry.dir)entries.push({path,entry})});
-  let optimized=0;
+  output.file("mimetype",await mime.async("uint8array"),{binary:true,compression:"STORE",date:mime.date});
+  let optimized=0,imagesChecked=0;
+  const gentle=mode.value!=="balanced";
   for(let i=0;i<entries.length;i++){
     const {path,entry}=entries[i];
-    status.textContent="Checking EPUB images "+(i+1)+" of "+entries.length+"…";
+    if(path==="mimetype")continue;
+    status.textContent="Protecting book structure · "+(i+1)+" of "+entries.length+"…";
+    if(entry.dir){output.folder(path);continue}
     let data=await entry.async("uint8array");
-    if(/\.(jpe?g|png)$/i.test(path)&&data.byteLength>80*1024){
+    if(/\.(jpe?g|png)$/i.test(path)&&data.byteLength>(gentle?180*1024:100*1024)){
+      imagesChecked++;
       try{
-        const blob=new Blob([data]),bitmap=await createImageBitmap(blob);
-        const maxDimension=2000,ratio=Math.min(1,maxDimension/Math.max(bitmap.width,bitmap.height));
-        if(ratio<1||/\.jpe?g$/i.test(path)){
+        const bitmap=await createImageBitmap(new Blob([data]));
+        const maxDimension=gentle?2600:2200;
+        const ratio=Math.min(1,maxDimension/Math.max(bitmap.width,bitmap.height));
+        const isPng=/\.png$/i.test(path);
+        const shouldReencode=ratio<1||(!isPng&&data.byteLength>(gentle?350*1024:180*1024));
+        if(shouldReencode){
           const canvas=document.createElement("canvas");
           canvas.width=Math.max(1,Math.round(bitmap.width*ratio));canvas.height=Math.max(1,Math.round(bitmap.height*ratio));
-          const ctx=canvas.getContext("2d",{alpha:/\.png$/i.test(path)});
+          const ctx=canvas.getContext("2d",{alpha:isPng});
+          if(!isPng){ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height)}
           ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
-          const type=/\.png$/i.test(path)?"image/png":"image/jpeg";
-          const smaller=await canvasBlob(canvas,type,/\.png$/i.test(path)?undefined:.84);
-          if(smaller.size<data.byteLength){data=new Uint8Array(await smaller.arrayBuffer());optimized++}
-          canvas.width=canvas.height=1;bitmap.close();
-        }else bitmap.close();
-      }catch(e){/* Keep unsupported or unusual EPUB images unchanged. */}
+          const smaller=await canvasBlob(canvas,isPng?"image/png":"image/jpeg",isPng?undefined:(gentle?.93:.88));
+          if(smaller.size<data.byteLength*0.99){data=new Uint8Array(await smaller.arrayBuffer());optimized++}
+          canvas.width=canvas.height=1;
+        }
+        bitmap.close();
+      }catch(e){/* Unsupported, animated or unusual images remain byte-for-byte unchanged. */}
     }
-    output.file(path,data,{binary:true});
+    output.file(path,data,{binary:true,date:entry.date,comment:entry.comment,unixPermissions:entry.unixPermissions,dosPermissions:entry.dosPermissions,createFolders:false});
   }
+  status.textContent="Rebuilding and checking the EPUB package…";
   const result=await output.generateAsync({type:"blob",mimeType:"application/epub+zip",compression:"DEFLATE",compressionOptions:{level:6}});
-  return {blob:result,optimized};
+  const verified=await JSZip.loadAsync(result,{checkCRC32:true});
+  const expected=entries.filter(x=>!x.entry.dir).map(x=>x.path);
+  await validateEpub(verified,expected);
+  const bytes=new Uint8Array(await result.slice(0,30).arrayBuffer());
+  const view=new DataView(bytes.buffer);
+  if(view.getUint32(0,true)!==0x04034b50)throw Error("EPUB validation failed: invalid ZIP package.");
+  const nameLength=view.getUint16(26,true),firstName=new TextDecoder().decode(new Uint8Array(await result.slice(30,30+nameLength).arrayBuffer()));
+  if(firstName!=="mimetype"||view.getUint16(8,true)!==0)throw Error("EPUB validation failed: mimetype must be the first uncompressed ZIP entry.");
+  return {blob:result,optimized,imagesChecked};
 }
 button.addEventListener("click",async()=>{
   const file=input.files[0];if(!file)return;
   button.disabled=true;status.classList.remove("error");
   try{
-    if(file.size>MAX_BYTES)throw Error("This file is larger than 50 MB. Please choose a smaller file.");
+    if(file.size>MAX_BYTES)throw Error("This file is larger than 100 MB. Please choose a smaller file.");
     if(isEpub(file)){
-      const {blob,optimized}=await optimizeEpub(file);
-      if(blob.size>=file.size){save(file,file.name);status.textContent="This EPUB is already optimized or could not be reduced further. Your original has been downloaded unchanged ("+size(file.size)+"). Images optimized: "+optimized+"."}
-      else{save(blob,baseName(file.name)+"-tinysize.epub");status.textContent="Done! "+size(file.size)+" → "+size(blob.size)+" · "+((1-blob.size/file.size)*100).toFixed(1)+"% smaller. Images optimized: "+optimized+"."}
+      const {blob,optimized,imagesChecked}=await optimizeEpub(file);
+      if(blob.size>=file.size){save(file,file.name);status.textContent="The EPUB passed its integrity checks but could not be made smaller. Your original has been downloaded unchanged ("+size(file.size)+"). Images adjusted: "+optimized+" of "+imagesChecked+" checked."}
+      else{save(blob,baseName(file.name)+"-tinysize.epub");status.textContent="EPUB checked successfully. "+size(file.size)+" → "+size(blob.size)+" · "+((1-blob.size/file.size)*100).toFixed(1)+"% smaller. Images adjusted: "+optimized+" of "+imagesChecked+" checked. Your original remains unchanged."}
     }else{
       const output=await compressPdf(file);
       if(output.size>=file.size){save(file,file.name);status.textContent="This PDF could not be reduced further with the selected method. Your original has been downloaded unchanged ("+size(file.size)+")."}
